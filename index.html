@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+</head>
+<body>
+    <audio id="audio" src="music.mp3" autoplay></audio>
+    <button id="playBtn">播放</button>
+
+    <script>
+        const audio = document.getElementById('audio');
+        const playBtn = document.getElementById('playBtn');
+
+        // 尝试自动播放
+        audio.play().then(() => {
+            playBtn.textContent = '暂停';
+        }).catch(() => {
+            // 浏览器阻止自动播放，用户需手动点击按钮
+            playBtn.textContent = '播放';
+        });
+
+        // 按钮：播放/暂停切换
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                playBtn.textContent = '暂停';
+            } else {
+                audio.pause();
+                playBtn.textContent = '播放';
+            }
+        });
+    </script>
+</body>
+</html>
